@@ -99,7 +99,8 @@ server <- function(input, output, session){
       scale_fill_manual(values = cbbPalette[1:4], name = "Scenario", labels = c("Baseline, non-OS", "Baseline, OS", "Climate change, non-OS", "Climate change, OS")) + 
       xlab("\nPopulation size") + ylab("Probability density\n") + theme(axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15), 
                                                                         axis.text = element_text(size = 10), legend.text = element_text(size = 10), 
-                                                                        legend.title = element_text(size = 15))
+                                                                        legend.title = element_text(size = 15)) + 
+      ggtitle("Density distributions of fututur population size estimates under uncertainty.")
   })
   
   output$decline_plot <- renderPlot({
