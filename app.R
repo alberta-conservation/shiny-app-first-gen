@@ -91,7 +91,7 @@ server <- function(input, output, session){
       })))
     colnames(table) <- c("Outcome", scenario_names[2:4])
     table
-  })
+  }, caption = "Risk of population loss or probability of gain, relative to baseline scenario with no oil sands development")
   
   output$dens_plot <- renderPlot({
     ggplot(data = tab()) + geom_density(aes(x = pop_size, fill = scenario), alpha = 0.4) + 
