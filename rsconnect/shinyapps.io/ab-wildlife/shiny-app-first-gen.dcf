@@ -5,6 +5,6 @@ account: ab-wildlife
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 16485956
-bundleId: 11480400
+bundleId: 11480482
 url: https://ab-wildlife.shinyapps.io/shiny-app-first-gen/
 version: 1
