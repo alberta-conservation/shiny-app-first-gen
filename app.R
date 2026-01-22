@@ -9,7 +9,12 @@ load("data/spp_lease_results_list.Rdata")
 area <- levels(as.factor(spp_results_list[[1]]$lease))
 spp <- names(spp_results_list)
 ui <- fluidPage(
-  selectInput("area", "What assessment area are you interested in", choices = area), 
+  h1("Welcome to Oil Sands Risk Assessments for Migratory Birds: First Generation App"), 
+  h2("This app creates plots and table showing risks to bird populations under different scenarios of oil sands development and climate change"), 
+  
+  h3("Please give it a minute while the data loads and creates the content"), 
+  
+  selectInput("area", "What assessment area are you interested in?", choices = area), 
   radioButtons("spp", "Select a species", 
                choiceNames = list(
                  "Ovenbird", 
@@ -100,7 +105,7 @@ server <- function(input, output, session){
       xlab("\nPopulation size") + ylab("Probability density\n") + theme(axis.title.x = element_text(size = 15), axis.title.y = element_text(size = 15), 
                                                                         axis.text = element_text(size = 10), legend.text = element_text(size = 10), 
                                                                         legend.title = element_text(size = 15)) + 
-      ggtitle("Density distributions of fututur population size estimates under uncertainty.")
+      ggtitle("Density distributions of future population size estimates under uncertainty.")
   })
   
   output$decline_plot <- renderPlot({
